@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tutor_Estructuras_Condicionales | Instituto SISE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sise-red: #FF0E49;
+      --sise-red-hover: #D9093C;
+      --sise-black: #231F20;
+      --sise-white: #FFFFFF;
+      --sise-bg: #F7F7F8;
+      --sise-border: #E5E5E5;
+      --sise-accent: #FFF0F4;
+      --sise-muted: #5A5557;
+      --sise-ok: #146C43;
+      --sise-ok-bg: #EBF7F1;
+      --sise-warn: #8A5300;
+      --sise-warn-bg: #FFF8EB;
+      --radius: 10px;
+      --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+      --font-body: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'Consolas', 'Courier New', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--sise-bg);
+      color: var(--sise-black);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Diagonal institucional discreta */
+    .sise-diagonal-bar {
+      height: 5px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--sise-red),
+        var(--sise-red) 18px,
+        var(--sise-black) 18px,
+        var(--sise-black) 24px
+      );
+    }
+
+    /* ================= PANTALLA DE ACCESO MINIMALISTA ================= */
+    #login-screen {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background-color: var(--sise-white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #login-screen::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      bottom: -80px;
+      width: 240px;
+      height: 240px;
+      background-color: var(--sise-accent);
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--sise-white);
+      border: 1px solid var(--sise-border);
+      border-radius: 14px;
+      padding: 40px 32px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .login-logo {
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .login-tutor-name {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--sise-black);
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+
+    .login-welcome {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--sise-red);
+      margin-bottom: 26px;
+    }
+
+    .login-form {
+      text-align: left;
+    }
+
+    .login-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--sise-black);
+    }
+
+    .login-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--sise-border);
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--sise-black);
+      background: var(--sise-white);
+      transition: border-color 0.2s;
+    }
+
+    .login-input:focus {
+      outline: none;
+      border-color: var(--sise-red);
+    }
+
+    .login-error {
+      color: var(--sise-red);
+      font-size: 0.82rem;
+      margin-top: 6px;
+      min-height: 20px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px 20px;
+      background-color: var(--sise-red);
+      color: var(--sise-white);
+      border: none;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.2s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--sise-red-hover);
+    }
+
+    .btn-secondary {
+      padding: 9px 14px;
+      background-color: var(--sise-white);
+      color: var(--sise-black);
+      border: 1px solid var(--sise-border);
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--sise-black);
+      background-color: var(--sise-bg);
+    }
+
+    .btn-accent {
+      padding: 9px 14px;
+      background-color: var(--sise-accent);
+      color: var(--sise-red);
+      border: 1px solid #FFD1DD;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-accent:hover {
+      background-color: #FFE0E9;
+    }
+
+    /* ================= INTERFAZ PRINCIPAL DEL TUTOR ================= */
+    #app-shell {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header.app-header {
+      background: var(--sise-white);
+      border-bottom: 1px solid var(--sise-border);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-divider {
+      width: 1px;
+      height: 30px;
+      background: var(--sise-border);
+    }
+
+    .header-title-group h1 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--sise-black);
+      line-height: 1.15;
+    }
+
+    .header-subtitle {
+      font-size: 0.8rem;
+      color: var(--sise-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .student-badge {
+      background: var(--sise-accent);
+      color: var(--sise-black);
+      border: 1px solid #FFD1DD;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .student-badge strong {
+      color: var(--sise-red);
+    }
+
+    /* Barra de progreso y ruta por momentos */
+    .journey-bar {
+      background: var(--sise-white);
+      border-bottom: 1px solid var(--sise-border);
+      padding: 14px 24px;
+    }
+
+    .journey-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .journey-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 220px;
+      height: 8px;
+      background: var(--sise-bg);
+      border: 1px solid var(--sise-border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--sise-red);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .moments-stepper {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .moment-step {
+      border: 1px solid var(--sise-border);
+      background: var(--sise-white);
+      border-radius: 8px;
+      padding: 8px 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .moment-step.active {
+      border-color: var(--sise-red);
+      background: var(--sise-accent);
+    }
+
+    .moment-step.completed {
+      border-color: var(--sise-ok);
+      background: var(--sise-ok-bg);
+    }
+
+    .moment-step-num {
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--sise-red);
+      display: block;
+    }
+
+    .moment-step.completed .moment-step-num {
+      color: var(--sise-ok);
+    }
+
+    .moment-step-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--sise-black);
+      display: block;
+    }
+
+    /* Layout Principal 2 Columnas */
+    .main-grid {
+      max-width: 1320px;
+      width: 100%;
+      margin: 20px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 20px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--sise-white);
+      border: 1px solid var(--sise-border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--sise-border);
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--sise-black);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--sise-accent);
+      color: var(--sise-red);
+    }
+
+    /* Desafío breve y caso activo */
+    .challenge-box {
+      background: var(--sise-bg);
+      border-left: 4px solid var(--sise-red);
+      padding: 14px 16px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+
+    .challenge-meta {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--sise-red);
+      margin-bottom: 4px;
+    }
+
+    .challenge-prompt {
+      font-size: 0.92rem;
+      color: var(--sise-black);
+    }
+
+    .buggy-code-box {
+      background: var(--sise-black);
+      color: #F8F8F2;
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-top: 10px;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    /* Chat de acompañamiento */
+    .chat-feed {
+      max-height: 330px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-right: 4px;
+      margin-bottom: 16px;
+    }
+
+    .msg {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      max-width: 92%;
+    }
+
+    .msg-tutor {
+      background: var(--sise-bg);
+      border: 1px solid var(--sise-border);
+      align-self: flex-start;
+    }
+
+    .msg-tutor-header {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--sise-red);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .msg-student {
+      background: var(--sise-accent);
+      border: 1px solid #FFD1DD;
+      align-self: flex-end;
+    }
+
+    .msg-student-header {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--sise-black);
+      margin-bottom: 4px;
+      text-align: right;
+    }
+
+    .msg-status-ok {
+      border-left: 4px solid var(--sise-ok);
+      background: var(--sise-ok-bg);
+    }
+
+    .msg-status-warn {
+      border-left: 4px solid #D9822B;
+      background: var(--sise-warn-bg);
+    }
+
+    .msg-status-err {
+      border-left: 4px solid var(--sise-red);
+      background: #FFF5F7;
+    }
+
+    /* Espacio de trabajo de pseudocódigo y razonamiento */
+    .workspace-group {
+      margin-bottom: 12px;
+    }
+
+    .workspace-label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    textarea.code-editor {
+      width: 100%;
+      min-height: 155px;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      padding: 12px;
+      border: 1.5px solid var(--sise-border);
+      border-radius: 8px;
+      background: #FAFAFB;
+      color: var(--sise-black);
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    textarea.code-editor:focus,
+    textarea.reasoning-input:focus {
+      outline: none;
+      border-color: var(--sise-red);
+      background: var(--sise-white);
+    }
+
+    textarea.reasoning-input {
+      width: 100%;
+      min-height: 68px;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      padding: 10px 12px;
+      border: 1.5px solid var(--sise-border);
+      border-radius: 8px;
+      background: #FAFAFB;
+      color: var(--sise-black);
+      resize: vertical;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    .toolbar-left,
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Pistas progresivas y andamiaje */
+    .hint-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px dashed var(--sise-red);
+      background: var(--sise-accent);
+      font-size: 0.85rem;
+    }
+
+    .hint-box strong {
+      color: var(--sise-red);
+    }
+
+    /* Panel Lateral: Datos, Criterios y Apoyos */
+    .criteria-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .criteria-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.83rem;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: var(--sise-bg);
+    }
+
+    .criteria-item.met {
+      background: var(--sise-ok-bg);
+      color: var(--sise-ok);
+      font-weight: 500;
+    }
+
+    .reference-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      margin-top: 6px;
+    }
+
+    .reference-table th,
+    .reference-table td {
+      border: 1px solid var(--sise-border);
+      padding: 7px 8px;
+      text-align: left;
+    }
+
+    .reference-table th {
+      background: var(--sise-bg);
+      font-weight: 600;
+    }
+
+    .data-kv {
+      font-size: 0.82rem;
+      margin-bottom: 6px;
+    }
+
+    .data-kv span {
+      color: var(--sise-muted);
+    }
+
+    .audit-note {
+      font-size: 0.77rem;
+      color: var(--sise-muted);
+      background: var(--sise-bg);
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--sise-border);
+      margin-top: 8px;
+    }
+
+    /* Modal / Vista de Historial y Reporte Final */
+    .panel-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 31, 32, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-card {
+      background: var(--sise-white);
+      border: 1px solid var(--sise-border);
+      border-radius: 12px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px;
+    }
+
+    .report-section {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--sise-border);
+      font-size: 0.86rem;
+    }
+
+    .report-section h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--sise-red);
+      margin-bottom: 6px;
+    }
+
+    pre.saved-attempt {
+      background: var(--sise-bg);
+      border: 1px solid var(--sise-border);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      white-space: pre-wrap;
+      margin-top: 4px;
+    }
+
+    footer.app-footer {
+      background: var(--sise-white);
+      border-top: 1px solid var(--sise-border);
+      text-align: center;
+      padding: 14px 20px;
+      font-size: 0.82rem;
+      color: var(--sise-muted);
+    }
+
+    @media (max-width: 960px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .moments-stepper {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .moments-stepper {
+        grid-template-columns: 1fr;
+      }
+      header.app-header {
+        padding: 12px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sise-diagonal-bar"></div>
+
+  <!-- ================= 1. PANTALLA DE ACCESO MINIMALISTA ================= -->
+  <main id="login-screen">
+    <section class="login-card" aria-labelledby="tutor-access-title">
+      <div class="login-logo">
+        <!-- Logo oficial Instituto SISE (Imagen2.svg sin deformar ni recolorear) -->
+        <svg width="152" height="38" viewBox="0 0 152 38" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Instituto SISE">
+          <g transform="translate(-1058 -60)">
+            <path d="M138.181 0.0792298 124.796 0.0792298 138.619 18.5538 124.796 37.0236 138.181 37.0236 152 18.5538 138.181 0.0792298Z" transform="matrix(1 0 0 1.00617 1058 60.0293)"/>
+            <path d="M124.507 9.81983 122.979 9.81983 118.714 9.81983 117.186 9.81983 123.17 17.8174 117.186 25.8103 118.714 25.8103 122.979 25.8103 124.507 25.8103 130.491 17.8174 124.507 9.81983Z" transform="matrix(1 0 0 1.00617 1058 60.0293)"/>
+            <path d="M20.2502 15.6222C16.1303 14.2241 12.2527 13.7394 12.6628 11.0968 13.1521 7.30312 17.8453 6.88833 24.7803 11.8239L29.548 4.31569C24.7616 1.44012 21.4619 0.125836 15.3613 0.135157 8.60808 0.144478 2.75906 4.43687 2.76838 10.9477 2.7777 17.7848 7.55945 19.924 14.4897 22.0538 17.1276 22.8741 19.6816 23.6944 19.6863 26.3322 19.6909 30.7831 11.7819 30.5454 6.58073 24.6218L0 31.3051C4.37162 35.6674 10.4723 37.718 16.9039 37.7087 24.1558 37.6994 30.0001 32.2512 29.9908 26.5653 29.9815 20.4692 25.279 17.095 20.2502 15.6222Z" fill="#FF1749" transform="matrix(1 0 0 1.00617 1058 60.0293)"/>
+            <path d="M35.0009 0.0978721 45.6317 0.0978721 45.6317 36.688 35.0009 36.688Z" fill="#FF1749" transform="matrix(0.999999 -0.00140488 0.00139626 1.00617 1057.97 60.0855)"/>
+            <path d="M70.9246 15.5477C66.8 14.1495 62.9271 13.6648 63.3372 11.0223 63.8266 7.22855 68.5244 6.81376 75.4501 11.7493L80.2178 4.24112C75.4407 1.36555 72.141 0.0559269 66.045 0.0605875 59.2872 0.0699086 53.4428 4.3623 53.4521 10.8731 53.4615 17.7102 58.2479 19.8494 65.1688 21.9793 67.8114 22.7995 70.3654 23.6198 70.3654 26.2577 70.37 30.7085 62.461 30.4708 57.2645 24.5472L50.6791 31.2305C55.0507 35.5928 61.1514 37.6435 67.583 37.6341 74.8302 37.6248 80.6792 32.1766 80.6699 26.4907 80.6606 20.3947 75.9581 17.0204 70.9293 15.5477Z" fill="#FF1749" transform="matrix(1 0 0 1.00617 1058 60.0293)"/>
+            <path d="M110.633 28.2291 96.912 28.2477 96.9073 22.3754 109.416 22.3568 109.402 14.3453 96.8934 14.3639 96.884 8.74324 110.605 8.7246 110.591 0 86.5096 0.032624 86.5609 36.8885 110.642 36.8558 110.633 28.2291Z" fill="#FF1749" transform="matrix(1 0 0 1.00617 1058 60.0293)"/>
+          </g>
+        </svg>
+      </div>
+      <h1 id="tutor-access-title" class="login-tutor-name">Tutor_Estructuras_Condicionales</h1>
+      <p class="login-welcome">¡Bienvenido!</p>
+      <form id="login-form" class="login-form" novalidate>
+        <label for="student-name-input" class="login-label">Tu nombre</label>
+        <input
+          id="student-name-input"
+          name="studentName"
+          type="text"
+          class="login-input"
+          autocomplete="given-name"
+          required
+        />
+        <div id="login-error" class="login-error" role="alert"></div>
+        <button type="submit" class="btn-primary">Ingresar</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- ================= 2. ENTORNO DE PRÁCTICA GUIADA ================= -->
+  <div id="app-shell" class="hidden">
+    <header class="app-header">
+      <div class="header-brand">
+        <svg width="120" height="30" viewBox="0 0 152 38" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Instituto SISE">
+          <g transform="translate(-1058 -60)">
+            <path d="M138.181 0.0792298 124.796 0.0792298 138.619 18.5538 124.796 37.0236 138.181 37.0236 152 18.5538 138.181 0.0792298Z" transform="matrix(1 0 0 1.00617 1058 60.0293)"/>
+            <path d="M124.507 9.81983 122.979 9.81983 118.714 9.81983 117.186 9.81983 123.17 17.8174 117.186 25.8103 118.714 25.8103 122.979 25.8103 124.507 25.8103 130.491 17.8174 124.507 9.81983Z" transform="matrix(1 0 0 1.00617 1058 60.0293)"/>
+            <path d="M20.2502 15.6222C16.1303 14.2241 12.2527 13.7394 12.6628 11.0968 13.1521 7.30312 17.8453 6.88833 24.7803 11.8239L29.548 4.31569C24.7616 1.44012 21.4619 0.125836 15.3613 0.135157 8.60808 0.144478 2.75906 4.43687 2.76838 10.9477 2.7777 17.7848 7.55945 19.924 14.4897 22.0538 17.1276 22.8741 19.6816 23.6944 19.6863 26.3322 19.6909 30.7831 11.7819 30.5454 6.58073 24.6218L0 31.3051C4.37162 35.6674 10.4723 37.718 16.9039 37.7087 24.1558 37.6994 30.0001 32.2512 29.9908 26.5653 29.9815 20.4692 25.279 17.095 20.2502 15.6222Z" fill="#FF1749" transform="matrix(1 0 0 1.00617 1058 60.0293)"/>
+            <path d="M35.0009 0.0978721 45.6317 0.0978721 45.6317 36.688 35.0009 36.688Z" fill="#FF1749" transform="matrix(0.999999 -0.00140488 0.00139626 1.00617 1057.97 60.0855)"/>
+            <path d="M70.9246 15.5477C66.8 14.1495 62.9271 13.6648 63.3372 11.0223 63.8266 7.22855 68.5244 6.81376 75.4501 11.7493L80.2178 4.24112C75.4407 1.36555 72.141 0.0559269 66.045 0.0605875 59.2872 0.0699086 53.4428 4.3623 53.4521 10.8731 53.4615 17.7102 58.2479 19.8494 65.1688 21.9793 67.8114 22.7995 70.3654 23.6198 70.3654 26.2577 70.37 30.7085 62.461 30.4708 57.2645 24.5472L50.6791 31.2305C55.0507 35.5928 61.1514 37.6435 67.583 37.6341 74.8302 37.6248 80.6792 32.1766 80.6699 26.4907 80.6606 20.3947 75.9581 17.0204 70.9293 15.5477Z" fill="#FF1749" transform="matrix(1 0 0 1.00617 1058 60.0293)"/>
+            <path d="M110.633 28.2291 96.912 28.2477 96.9073 22.3754 109.416 22.3568 109.402 14.3453 96.8934 14.3639 96.884 8.74324 110.605 8.7246 110.591 0 86.5096 0.032624 86.5609 36.8885 110.642 36.8558 110.633 28.2291Z" fill="#FF1749" transform="matrix(1 0 0 1.00617 1058 60.0293)"/>
+          </g>
+        </svg>
+        <div class="header-divider"></div>
+        <div class="header-title-group">
+          <h1>Tutor_Estructuras_Condicionales</h1>
+          <div class="header-subtitle">Semana 3 · Unidad 1 · Estructuras Condicionales en PSeInt</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="student-badge">Estudiante: <strong id="header-student-name">—</strong></span>
+        <button type="button" class="btn-secondary" id="btn-home" title="Volver al inicio de la sesión">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Inicio
+        </button>
+        <button type="button" class="btn-secondary" id="btn-new-practice" title="Cambiar variante de caso en el momento actual">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          Nueva práctica
+        </button>
+        <button type="button" class="btn-secondary" id="btn-history" title="Ver historial de intentos">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Historial (<span id="history-count">0</span>)
+        </button>
+        <button type="button" class="btn-accent" id="btn-report" title="Ver y descargar reporte de sesión">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Cierre y Reporte
+        </button>
+        <button type="button" class="btn-secondary" id="btn-reset-all" title="Reiniciar sesión completa">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          Reiniciar
+        </button>
+      </div>
+    </header>
+
+    <!-- Ruta por momentos y progreso -->
+    <section class="journey-bar" aria-label="Ruta de aprendizaje por momentos">
+      <div class="journey-top">
+        <span class="journey-label" id="greeting-banner">Hola, estudiante. Avanza paso a paso validando operadores y sintaxis en PSeInt.</span>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:0.8rem;color:var(--sise-muted);">Progreso: <strong id="progress-text">0/5 momentos</strong></span>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+      <div class="moments-stepper" id="moments-stepper"></div>
+    </section>
+
+    <!-- Área Principal -->
+    <main class="main-grid">
+      <!-- Columna Izquierda: Desafío, Chat de Acompañamiento y Espacio de Pseudocódigo -->
+      <div>
+        <section class="card" aria-labelledby="challenge-heading">
+          <div class="card-header">
+            <h2 id="challenge-heading" class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF0E49" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              <span id="moment-heading-text">Momento 1</span>
+            </h2>
+            <span class="tag-pill" id="moment-module-tag">Módulo 1</span>
+          </div>
+
+          <div class="challenge-box">
+            <div class="challenge-meta" id="challenge-reference">Referencia de guía</div>
+            <p class="challenge-prompt" id="challenge-description"></p>
+            <div id="buggy-code-container" class="hidden">
+              <div style="font-size:0.78rem;font-weight:600;margin-top:8px;color:var(--sise-muted);">Código base / caso a analizar en PSeInt:</div>
+              <pre class="buggy-code-box" id="buggy-code-text"></pre>
+            </div>
+          </div>
+
+          <!-- Chat de acompañamiento -->
+          <div class="chat-feed" id="chat-feed" aria-live="polite"></div>
+
+          <!-- Espacio de construcción y validación -->
+          <div class="workspace-group">
+            <label for="pseudocode-input" class="workspace-label">Tu solución en pseudocódigo (PSeInt):</label>
+            <textarea
+              id="pseudocode-input"
+              class="code-editor"
+              placeholder="Algoritmo NombreEjemplo&#10;    Definir ... Como ...;&#10;    ...&#10;FinAlgoritmo"
+              spellcheck="false"
+            ></textarea>
+          </div>
+
+          <div class="workspace-group">
+            <label for="reasoning-input" class="workspace-label">Justificación lógica / prueba de escritorio breve (opcional pero recomendada):</label>
+            <textarea
+              id="reasoning-input"
+              class="reasoning-input"
+              placeholder="Explica qué operador relacional o lógico elegiste y qué ocurre con un caso límite..."
+            ></textarea>
+          </div>
+
+          <div class="toolbar-row">
+            <div class="toolbar-left">
+              <button type="button" class="btn-secondary" id="btn-hint-1">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF0E49" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                Pista 1 (Conceptual/Lógica)
+              </button>
+              <button type="button" class="btn-secondary" id="btn-hint-2">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF0E49" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                Pista 2 (Estructural PSeInt)
+              </button>
+              <button type="button" class="btn-secondary" id="btn-reformulate" title="Limpiar editor para reformular intento">
+                Reformular intento
+              </button>
+            </div>
+            <div class="toolbar-right">
+              <button type="button" class="btn-primary" style="margin-top:0;width:auto;" id="btn-submit-attempt">
+                Validar intento
+              </button>
+              <button type="button" class="btn-accent hidden" id="btn-next-moment">
+                Siguiente momento →
+              </button>
+            </div>
+          </div>
+
+          <div id="hint-display" class="hint-box hidden"></div>
+        </section>
+      </div>
+
+      <!-- Columna Derecha: Criterios de Calidad, Datos del Caso y Apoyos -->
+      <aside>
+        <section class="card" aria-labelledby="criteria-heading">
+          <div class="card-header">
+            <h2 id="criteria-heading" class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF0E49" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Criterios de Calidad (Etapa Actual)
+            </h2>
+          </div>
+          <ul class="criteria-list" id="criteria-list"></ul>
+        </section>
+
+        <section class="card" aria-labelledby="support-heading">
+          <div class="card-header">
+            <h2 id="support-heading" class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF0E49" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+              Tabla de Operadores y Tipos (PSeInt)
+            </h2>
+          </div>
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>Categoría</th>
+                <th>Sintaxis PSeInt</th>
+                <th>Uso válido</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Relacionales</td>
+                <td><code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>=</code>, <code>&lt;&gt;</code></td>
+                <td>Comparar valores compatibles</td>
+              </tr>
+              <tr>
+                <td>Lógicos</td>
+                <td><code>Y</code>, <code>O</code>, <code>NO</code></td>
+                <td>Unir expresiones booleanas</td>
+              </tr>
+              <tr>
+                <td>Residuo</td>
+                <td><code>MOD</code> o <code>%</code></td>
+                <td>Solo con datos <code>Entero</code></td>
+              </tr>
+              <tr>
+                <td>Texto</td>
+                <td><code>Mayusculas(cad)</code></td>
+                <td>Normalizar tipo <code>Caracter</code></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="margin-top:12px;">
+            <button type="button" class="btn-secondary" style="width:100%;justify-content:center;" id="btn-desk-check">
+              Ver guía de prueba de escritorio
+            </button>
+            <div id="desk-check-panel" class="audit-note hidden"></div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="context-heading">
+          <div class="card-header">
+            <h2 id="context-heading" class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF0E49" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              Ficha de Práctica y Alcance Técnico
+            </h2>
+          </div>
+          <div class="data-kv"><span>Tutor:</span> <strong>Tutor_Estructuras_Condicionales</strong></div>
+          <div class="data-kv"><span>Docente:</span> José Huangal Castillo</div>
+          <div class="data-kv"><span>Ubicación silábica:</span> Semana 3 / Unidad 1</div>
+          <div class="data-kv"><span>Resultado:</span> Diseñar soluciones algorítmicas elaborando pseudocódigo en PSeInt.</div>
+          <div class="audit-note">
+            <strong>Transparencia técnica:</strong> Este entorno opera en modo local sin conexión a un motor LLM externo. Evalúa estructura sintáctica, operadores relacionales/lógicos, tipos de datos y orden de condiciones mediante reglas verificables derivadas de la Guía de Laboratorios PSeInt. No ejecuta código arbitrario ni reemplaza la corrida en PSeInt (F9).
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      Instituto SISE – Grupo EducaD
+    </footer>
+  </div>
+
+  <!-- ================= MODAL HISTORIAL ================= -->
+  <div id="history-modal" class="panel-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+    <div class="modal-card">
+      <div class="card-header">
+        <h2 id="history-modal-title" class="card-title">Historial de Sesión</h2>
+        <button type="button" class="btn-secondary" id="close-history-modal">Cerrar</button>
+      </div>
+      <div id="history-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL CIERRE Y REPORTE ================= -->
+  <div id="report-modal" class="panel-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+    <div class="modal-card">
+      <div class="card-header">
+        <h2 id="report-modal-title" class="card-title">Reporte de Práctica Guiada · Tutor_Estructuras_Condicionales</h2>
+        <button type="button" class="btn-secondary" id="close-report-modal">Cerrar</button>
+      </div>
+      <div id="report-modal-body"></div>
+      <div class="toolbar-row" style="margin-top:16px;">
+        <button type="button" class="btn-primary" style="margin-top:0;width:auto;" id="btn-download-report">
+          Descargar reporte (.txt)
+        </button>
+        <button type="button" class="btn-secondary" id="btn-download-psc">
+          Descargar avances reales (.psc)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         BASE DE CONOCIMIENTO VALIDADA (FICHA + GUÍA COMPORTAMIENTO + GUÍA PSEINT)
+         ======================================================================== */
+      const TUTOR_NAME = "Tutor_Estructuras_Condicionales";
+
+      const MOMENTS = [
+        {
+          id: 1,
+          shortTitle: "Condicional Simple",
+          moduleTag: "Módulo 1 · Si - Entonces",
+          variants: [
+            {
+              ref: "Guía PSeInt · Ejercicio 1.1: Verificación de mayoría de edad y acceso",
+              prompt:
+                "Diseña el pseudocódigo en PSeInt (Algoritmo VerificacionAcceso) que declare la variable edad como Entero, la lea por teclado y muestre un mensaje de acceso concedido únicamente si la edad es mayor o igual a 18. Incluye un mensaje final fuera del bloque condicional.",
+              buggyCode: "",
+              deskCheck:
+                "Prueba de escritorio sugerida (F9 en PSeInt): Prueba con edad = 20 (debe entrar al bloque Si y mostrar ambos mensajes) y con edad = 15 (omite el bloque Si y solo muestra el mensaje final). Verifica el operador >= frente a >.",
+              hint1:
+                "Revisa el operador relacional: el enunciado exige 'mayor o igual a 18'. Si usas '>' (mayor estricto), el valor 18 quedaría excluido injustamente.",
+              hint2:
+                "Estructura análoga en PSeInt:\nDefinir valor Como Entero;\nLeer valor;\nSi valor >= 18 Entonces\n    Escribir \"Mensaje\";\nFinSi",
+              criteria: [
+                { id: "c1_block", text: "Delimita correctamente Algoritmo ... FinAlgoritmo y Si ... Entonces ... FinSi" },
+                { id: "c1_type", text: "Declara la variable entera con Definir ... Como Entero y usa Leer" },
+                { id: "c1_op", text: "Aplica el operador relacional >= 18 (sin confundir con > o =)" },
+                { id: "c1_out", text: "Incluye salida con Escribir dentro y fuera del condicional" }
+              ],
+              validate: function (code, reasoning) {
+                const norm = normalizeCode(code);
+                const met = [];
+                const missing = [];
+                const errors = [];
+
+                const hasAlg = /algoritmo\s+\w+/.test(norm) && /finalgoritmo/.test(norm);
+                const hasSi = /\bsi\b[\s\S]*?\bentonces\b[\s\S]*?\bfinsi\b/.test(norm);
+                if (hasAlg && hasSi) met.push("c1_block");
+                else missing.push("falta delimitar correctamente Algoritmo/FinAlgoritmo o el bloque Si ... Entonces ... FinSi");
+
+                const hasDefEntero = /definir\s+[a-z0-9_,\s]+\s+como\s+entero\b/.test(norm);
+                const hasLeer = /\bleer\s+[a-z0-9_]+/.test(norm);
+                if (hasDefEntero && hasLeer) met.push("c1_type");
+                else missing.push("declara la variable de edad con 'Definir ... Como Entero' y léela con 'Leer'");
+
+                if (/>\s*=\s*18/.test(norm) || /18\s*<=\s*[a-z0-9_]+/.test(norm)) {
+                  met.push("c1_op");
+                } else if (/>\s*18/.test(norm)) {
+                  errors.push("usaste '>' en lugar de '>='; con '>' una persona de exactamente 18 años no tendría acceso.");
+                } else if (/=\s*18/.test(norm) && !/>=/.test(norm)) {
+                  errors.push("usaste igualdad '=' en vez de '>=', lo cual solo aceptaría exactamente 18 años.");
+                } else {
+                  missing.push("verifica la expresión relacional para evaluar mayoría de edad (>= 18)");
+                }
+
+                const escribirCount = (norm.match(/\bescribir\b/g) || []).length;
+                if (escribirCount >= 2) {
+                  met.push("c1_out");
+                } else {
+                  missing.push("incluye mensajes con 'Escribir' tanto dentro del bloque Si como al finalizar fuera de él");
+                }
+
+                return buildValidationResult(met, missing, errors, reasoning, [
+                  "Correcta estructura básica de control de flujo simple en PSeInt."
+                ]);
+              }
+            },
+            {
+              ref: "Guía PSeInt · Ejercicio 1.2: Descuento promocional por monto de compra",
+              prompt:
+                "Elabora el algoritmo DescuentoCompra en PSeInt: declara montoCompra, descuento y totalPagar como Real, inicializa descuento en 0, lee montoCompra y aplica un 10% de descuento (montoCompra * 0.10) SOLO si la compra supera los S/ 250.00. Finalmente calcula y muestra totalPagar.",
+              buggyCode: "",
+              deskCheck:
+                "Prueba de escritorio (valores límite): Prueba con montoCompra = 250 (descuento debe ser 0, total 250) y con montoCompra = 250.01 (descuento debe ser 25.001). Observa por qué aquí se exige '>' y no '>='.",
+              hint1:
+                "El enunciado indica 'solo si la compra supera los S/ 250.00'. Superar implica estrictamente mayor que (>), a diferencia de 'al menos' (>=).",
+              hint2:
+                "Estructura análoga en PSeInt:\nDefinir monto, desc, total Como Real;\ndesc <- 0;\nSi monto > 250 Entonces\n    desc <- monto * 0.10;\nFinSi\ntotal <- monto - desc;",
+              criteria: [
+                { id: "c1b_real", text: "Declara variables monetarias Como Real e inicializa descuento <- 0" },
+                { id: "c1b_op", text: "Usa operador relacional estricto > 250 en Si ... Entonces ... FinSi" },
+                { id: "c1b_calc", text: "Calcula descuento (0.10) dentro del Si y totalPagar fuera del Si" }
+              ],
+              validate: function (code, reasoning) {
+                const norm = normalizeCode(code);
+                const met = [];
+                const missing = [];
+                const errors = [];
+
+                if (/definir\s+[\s\S]*?como\s+real\b/.test(norm) && /<-\s*0\b/.test(norm)) {
+                  met.push("c1b_real");
+                } else {
+                  missing.push("declara las variables monetarias 'Como Real' e inicializa el descuento en 0 (descuento <- 0)");
+                }
+
+                if (/\bsi\b[\s\S]*?>\s*250\b[\s\S]*?\bentonces\b[\s\S]*?\bfinsi\b/.test(norm)) {
+                  if (/>=\s*250/.test(norm)) {
+                    errors.push("usaste '>='; el caso indica que 'supere' los S/ 250.00, por lo que 250 exactos no lleva descuento.");
+                  } else {
+                    met.push("c1b_op");
+                  }
+                } else {
+                  missing.push("construye la condición 'Si montoCompra > 250 Entonces ... FinSi'");
+                }
+
+                if (/0\.10|0\.1\b|10\s*\/\s*100/.test(norm) && /-/.test(norm) && /\bescribir\b/.test(norm)) {
+                  met.push("c1b_calc");
+                } else {
+                  missing.push("calcula el 10% dentro del condicional y resta el descuento al total fuera del FinSi");
+                }
+
+                return buildValidationResult(met, missing, errors, reasoning, [
+                  "Adecuada separación entre el cálculo condicional del descuento y el cálculo final del total a pagar."
+                ]);
+              }
+            }
+          ]
+        },
+        {
+          id: 2,
+          shortTitle: "Condicional Doble",
+          moduleTag: "Módulo 2 · Si - Entonces - Sino",
+          variants: [
+            {
+              ref: "Guía PSeInt · Ejercicio 2.1: Evaluación de aprobación académica",
+              prompt:
+                "Crea el algoritmo EvaluacionAcademica en PSeInt que declare n1, n2, n3 y promedio como Real, lea las tres notas, calcule el promedio aritmético y use una estructura condicional doble (Si - Entonces - Sino) para indicar 'APROBADO' si el promedio es mayor o igual a 13, o 'DESAPROBADO' en caso contrario.",
+              buggyCode: "",
+              deskCheck:
+                "Prueba de escritorio: Ingresa n1=12, n2=13, n3=14 -> promedio = 13.0 -> entra a la rama verdadera (APROBADO). Ingresa n1=12, n2=12, n3=14 -> promedio = 12.67 -> entra a Sino (DESAPROBADO).",
+              hint1:
+                "Cuando existen dos caminos mutuamente excluyentes (aprueba o desaprueba), evita escribir dos bloques 'Si' separados; utiliza la cláusula 'Sino' antes de 'FinSi'. Además, asegúrate de encerrar (n1 + n2 + n3) entre paréntesis antes de dividir entre 3.",
+              hint2:
+                "Estructura análoga en PSeInt:\npromedio <- (n1 + n2 + n3) / 3;\nSi promedio >= 13 Entonces\n    Escribir \"APROBADO\";\nSino\n    Escribir \"DESAPROBADO\";\nFinSi",
+              criteria: [
+                { id: "c2_real", text: "Declara calificaciones y promedio Como Real con cálculo (n1+n2+n3)/3" },
+                { id: "c2_op", text: "Evalúa condición promedio >= 13 con operador relacional correcto" },
+                { id: "c2_sino", text: "Bifurca ambas rutas usando Sino dentro de un único Si ... FinSi" }
+              ],
+              validate: function (code, reasoning) {
+                const norm = normalizeCode(code);
+                const met = [];
+                const missing = [];
+                const errors = [];
+
+                if (/definir\s+[\s\S]*?como\s+real\b/.test(norm) && /\([\s\S]*?\+[\s\S]*?\+[\s\S]*?\)\s*\/\s*3/.test(norm)) {
+                  met.push("c2_real");
+                } else if (/\/\s*3/.test(norm) && !/\([\s\S]*?\+[\s\S]*?\)/.test(norm)) {
+                  errors.push("revisa la jerarquía de operadores en el promedio: sin paréntesis alrededor de la suma, solo la tercera nota se divide entre 3.");
+                } else {
+                  missing.push("declara las notas y promedio 'Como Real' y calcula promedio <- (n1 + n2 + n3) / 3");
+                }
+
+                if (/>=\s*13\b/.test(norm)) {
+                  met.push("c2_op");
+                } else if (/>\s*13\b/.test(norm)) {
+                  errors.push("con '> 13', un estudiante con promedio exacto 13.0 resultaría desaprobado; la nota mínima aprobatoria es 13 (>= 13).");
+                } else {
+                  missing.push("incluye la comparación 'promedio >= 13'");
+                }
+
+                if (/\bsi\b[\s\S]*?\bentonces\b[\s\S]*?\bsino\b[\s\S]*?\bfinsi\b/.test(norm)) {
+                  met.push("c2_sino");
+                } else {
+                  missing.push("utiliza la cláusula 'Sino' para manejar el caso falso sin cerrar antes el 'FinSi'");
+                }
+
+                return buildValidationResult(met, missing, errors, reasoning, [
+                  "Uso correcto de bifurcación doble (Si - Entonces - Sino) y precedencia aritmética."
+                ]);
+              }
+            },
+            {
+              ref: "Guía PSeInt · Ejercicio 2.2: Validación de número par o impar",
+              prompt:
+                "Desarrolla el algoritmo ParidadNumero en PSeInt que declare num como Entero, solicite su ingreso y determine mediante el operador residuo (MOD o %) y una estructura Si - Entonces - Sino si el número es PAR o IMPAR.",
+              buggyCode: "",
+              deskCheck:
+                "Prueba de escritorio: Si num = 14 -> 14 MOD 2 = 0 (Verdadero -> PAR). Si num = 9 -> 9 MOD 2 = 1 (Falso -> IMPAR). Recuerda que MOD requiere tipo Entero.",
+              hint1:
+                "Un número entero es par cuando el residuo de dividirlo entre 2 es exactamente cero. En PSeInt puedes escribir '(num MOD 2) = 0' o '(num % 2) = 0'.",
+              hint2:
+                "Estructura análoga en PSeInt:\nDefinir num Como Entero;\nLeer num;\nSi (num MOD 2) = 0 Entonces\n    Escribir \"PAR\";\nSino\n    Escribir \"IMPAR\";\nFinSi",
+              criteria: [
+                { id: "c2b_int", text: "Declara num Como Entero (tipo compatible con operador MOD)" },
+                { id: "c2b_mod", text: "Evalúa residuo con (num MOD 2) = 0 o (num % 2) = 0" },
+                { id: "c2b_sino", text: "Implementa Si - Entonces - Sino - FinSi completo" }
+              ],
+              validate: function (code, reasoning) {
+                const norm = normalizeCode(code);
+                const met = [];
+                const missing = [];
+                const errors = [];
+
+                if (/definir\s+[a-z0-9_]+\s+como\s+entero\b/.test(norm)) {
+                  met.push("c2b_int");
+                } else if (/como\s+real\b/.test(norm)) {
+                  errors.push("el operador MOD requiere operandos de tipo Entero; declara la variable 'Como Entero'.");
+                } else {
+                  missing.push("declara la variable numérica 'Como Entero'");
+                }
+
+                if (/(\bmod\b|%)\s*2\s*\)?\s*=\s*0/.test(norm)) {
+                  met.push("c2b_mod");
+                } else {
+                  missing.push("verifica la expresión del residuo: '(num MOD 2) = 0'");
+                }
+
+                if (/\bsi\b[\s\S]*?\bentonces\b[\s\S]*?\bsino\b[\s\S]*?\bfinsi\b/.test(norm)) {
+                  met.push("c2b_sino");
+                } else {
+                  missing.push("completa ambas ramas con 'Si ... Entonces ... Sino ... FinSi'");
+                }
+
+                return buildValidationResult(met, missing, errors, reasoning, [
+                  "Correcta correspondencia entre el tipo de dato Entero y el operador MOD."
+                ]);
+              }
+            }
+          ]
+        },
+        {
+          id: 3,
+          shortTitle: "Anidados y Lógicos",
+          moduleTag: "Módulo 3 · Condicionales Anidados y Y / O",
+          variants: [
+            {
+              ref: "Guía PSeInt · Ejercicio 3.2: Validación de credenciales y turno laboral",
+              prompt:
+                "Implementa el algoritmo AutenticacionUsuario en PSeInt: declara usuario y clave Como Caracter, y hora Como Entero. Concede acceso solo si usuario es \"admin\", clave es \"SISE2026\" y la hora está entre 8 y 22 (inclusive), combinando operadores relacionales y el conector lógico Y.",
+              buggyCode: "",
+              deskCheck:
+                "Prueba de escritorio: usuario='admin', clave='SISE2026', hora=23 -> Aunque usuario y clave coinciden, (hora >= 8 Y hora <= 22) es Falso; por el operador Y toda la expresión es Falsa (Acceso denegado).",
+              hint1:
+                "Revisa los tipos de datos: las cadenas 'admin' y 'SISE2026' van entre comillas dobles porque son tipo Caracter, mientras que los límites horarios 8 y 22 son Enteros sin comillas. Además, un rango cerrado requiere 'hora >= 8 Y hora <= 22'.",
+              hint2:
+                "Estructura análoga en PSeInt:\nSi (usuario = \"admin\" Y clave = \"SISE2026\") Y (hora >= 8 Y hora <= 22) Entonces\n    Escribir \"Bienvenido\";\nSino\n    Escribir \"Acceso denegado\";\nFinSi",
+              criteria: [
+                { id: "c3_types", text: "Diferencia tipos: usuario/clave Como Caracter (con comillas) y hora Como Entero" },
+                { id: "c3_logic", text: "Combina condiciones mediante conector lógico Y (no O)" },
+                { id: "c3_range", text: "Valida rango horario inclusivo hora >= 8 Y hora <= 22 con Si-Sino-FinSi" }
+              ],
+              validate: function (code, reasoning) {
+                const norm = normalizeCode(code);
+                const met = [];
+                const missing = [];
+                const errors = [];
+
+                const hasCar = /definir\s+[\s\S]*?como\s+caracter\b/.test(norm);
+                const hasEnt = /definir\s+[\s\S]*?como\s+entero\b/.test(norm);
+                const hasQuotes = /"admin"|'admin'/.test(norm) && /"sise2026"|'sise2026'/.test(norm);
+
+                if (hasCar && hasEnt && hasQuotes) {
+                  met.push("c3_types");
+                } else if (!hasQuotes && (/admin/.test(norm) || /sise2026/.test(norm))) {
+                  errors.push("los literales de tipo Caracter ('admin' y 'SISE2026') deben ir entre comillas dobles para no confundirse con nombres de variables.");
+                } else {
+                  missing.push("declara usuario y clave 'Como Caracter' (comparándolos entre comillas) y hora 'Como Entero'");
+                }
+
+                if (/\by\b/.test(norm)) {
+                  met.push("c3_logic");
+                } else if (/\bo\b/.test(norm)) {
+                  errors.push("usaste el operador lógico 'O', lo que permitiría entrar con clave incorrecta si la hora es válida; todas las condiciones deben cumplirse simultáneamente con 'Y'.");
+                } else {
+                  missing.push("une las condiciones booleanas mediante el operador lógico 'Y'");
+                }
+
+                if (/>=\s*8/.test(norm) && /<=\s*22/.test(norm) && /\bsi\b[\s\S]*?\bsino\b[\s\S]*?\bfinsi\b/.test(norm)) {
+                  met.push("c3_range");
+                } else {
+                  missing.push("evalúa el intervalo horario completo (hora >= 8 Y hora <= 22) y define ambas ramas Si / Sino");
+                }
+
+                return buildValidationResult(met, missing, errors, reasoning, [
+                  "Sólido manejo de tipos Caracter vs Entero y conjunción lógica con Y."
+                ]);
+              }
+            },
+            {
+              ref: "Guía PSeInt · Ejercicio 3.1: Categorización de rendimiento académico (Anidado)",
+              prompt:
+                "Elabora el algoritmo CategorizacionNota en PSeInt: lee nota (Real). Primero valida con operador lógico O si nota < 0 O nota > 20 para mostrar error; en el Sino, anida condicionales para asignar AD (>=18), A (>=14), B (>=11) o C (<11). Cierra cada FinSi.",
+              buggyCode: "",
+              deskCheck:
+                "Prueba de escritorio: nota = 22 -> entra a error. nota = 15 -> pasa validación de rango, falla >=18, cumple >=14 -> Escala A.",
+              hint1:
+                "Para detectar valores fuera del rango [0, 20] usa 'nota < 0 O nota > 20' (un número no puede ser menor que 0 Y mayor que 20 a la vez). Luego ordena los rangos de calificación de mayor a menor.",
+              hint2:
+                "Estructura análoga en PSeInt:\nSi nota < 0 O nota > 20 Entonces\n    Escribir \"ERROR\";\nSino\n    Si nota >= 18 Entonces\n        Escribir \"AD\";\n    Sino\n        ...\n    FinSi\nFinSi",
+              criteria: [
+                { id: "c3b_range", text: "Valida fuera de rango usando conector O (nota < 0 O nota > 20)" },
+                { id: "c3b_order", text: "Evalúa escalas AD (>=18), A (>=14), B (>=11) y C en orden descendente" },
+                { id: "c3b_balance", text: "Mantiene equilibrio exacto entre cantidad de Si y FinSi" }
+              ],
+              validate: function (code, reasoning) {
+                const norm = normalizeCode(code);
+                const met = [];
+                const missing = [];
+                const errors = [];
+
+                if (/<\s*0\s+o\s+[a-z0-9_]+\s*>\s*20/.test(norm)) {
+                  met.push("c3b_range");
+                } else if (/<\s*0\s+y\s+[a-z0-9_]+\s*>\s*20/.test(norm)) {
+                  errors.push("usaste 'Y' en 'nota < 0 Y nota > 20'; ningún número es menor que 0 y mayor que 20 al mismo tiempo. Usa 'O'.");
+                } else {
+                  missing.push("valida el rango inválido con 'Si nota < 0 O nota > 20 Entonces'");
+                }
+
+                const idx18 = norm.indexOf("18");
+                const idx14 = norm.indexOf("14");
+                const idx11 = norm.indexOf("11");
+                if (idx18 !== -1 && idx14 !== -1 && idx11 !== -1 && idx18 < idx14 && idx14 < idx11) {
+                  met.push("c3b_order");
+                } else {
+                  missing.push("evalúa las escalas en orden descendente: primero >= 18 (AD), luego >= 14 (A), luego >= 11 (B) y finalmente C");
+                }
+
+                const siCount = (norm.match(/\bsi\b/g) || []).length;
+                const finSiCount = (norm.match(/\bfinsi\b/g) || []).length;
+                if (siCount >= 4 && siCount === finSiCount) {
+                  met.push("c3b_balance");
+                } else {
+                  errors.push(`desbalance de bloques: tienes ${siCount} 'Si' y ${finSiCount} 'FinSi'. Cada 'Si' anidado debe cerrar con su propio 'FinSi'.`);
+                }
+
+                return buildValidationResult(met, missing, errors, reasoning, [
+                  "Anidamiento equilibrado y validación correcta de dominio con operador O."
+                ]);
+              }
+            }
+          ]
+        },
+        {
+          id: 4,
+          shortTitle: "Selección Múltiple (Segun)",
+          moduleTag: "Módulo 4 · Estructura Segun",
+          variants: [
+            {
+              ref: "Guía PSeInt · Ejercicio 4.1: Menú interactivo de operaciones comerciales",
+              prompt:
+                "Construye el algoritmo MenuComercial en PSeInt: lee subtotal (Real) y opcion (Entero: 1=Regular 0%, 2=Frecuente 8%, 3=Corporativo 15%). Utiliza la estructura Segun opcion Hacer ... De Otro Modo: ... FinSegun para asignar el descuento y calcula el total final.",
+              buggyCode: "",
+              deskCheck:
+                "Prueba de escritorio: subtotal = 100, opcion = 2 -> descuento = 8, total = 92. subtotal = 100, opcion = 5 -> entra a 'De Otro Modo:', descuento = 0 y avisa opción no válida.",
+              hint1:
+                "En PSeInt, la estructura 'Segun <variable_entera_o_caracter> Hacer' evalúa casos discretos (1:, 2:, 3:) sin repetir operadores relacionales, y maneja entradas inválidas con 'De Otro Modo:'.",
+              hint2:
+                "Estructura análoga en PSeInt:\nSegun opcion Hacer\n    1:\n        descuento <- 0;\n    2:\n        descuento <- subtotal * 0.08;\n    3:\n        descuento <- subtotal * 0.15;\n    De Otro Modo:\n        descuento <- 0;\nFinSegun",
+              criteria: [
+                { id: "c4_segun", text: "Utiliza Segun opcion Hacer ... FinSegun con variable Entero" },
+                { id: "c4_cases", text: "Define las ramas 1:, 2: (0.08) y 3: (0.15)" },
+                { id: "c4_default", text: "Incluye cláusula De Otro Modo: para opciones fuera del menú" }
+              ],
+              validate: function (code, reasoning) {
+                const norm = normalizeCode(code);
+                const met = [];
+                const missing = [];
+                const errors = [];
+
+                if (/\bsegun\s+[a-z0-9_]+\s+hacer\b[\s\S]*?\bfinsegun\b/.test(norm)) {
+                  met.push("c4_segun");
+                } else {
+                  missing.push("emplea la estructura 'Segun opcion Hacer ... FinSegun' en lugar de múltiples 'Si'");
+                }
+
+                if (/1\s*:/.test(norm) && /2\s*:/.test(norm) && /0\.08/.test(norm) && /3\s*:/.test(norm) && /0\.15/.test(norm)) {
+                  met.push("c4_cases");
+                } else {
+                  missing.push("define los casos 1: (0%), 2: (0.08) y 3: (0.15) con dos puntos al final de cada etiqueta");
+                }
+
+                if (/de\s+otro\s+modo\s*:/.test(norm)) {
+                  met.push("c4_default");
+                } else {
+                  missing.push("agrega la rama 'De Otro Modo:' para controlar opciones distintas de 1, 2 o 3");
+                }
+
+                return buildValidationResult(met, missing, errors, reasoning, [
+                  "Selección múltiple limpia mediante Segun y manejo defensivo con De Otro Modo."
+                ]);
+              }
+            }
+          ]
+        },
+        {
+          id: 5,
+          shortTitle: "Auditoría e Integración",
+          moduleTag: "Módulo 5 · Depuración Lógica y Casos Integradores",
+          variants: [
+            {
+              ref: "Guía PSeInt · Ejercicio 5.2: Auditoría de errores lógicos (rangos solapados)",
+              prompt:
+                "Analiza el siguiente pseudocódigo de la guía que contiene un defecto lógico intencional: cuando el estudiante ingresa consumo = 600, el programa aplica solo 5% en lugar de 20%. Corrige el orden de evaluación y los operadores en PSeInt para que consumos >= 500 reciban 20%, consumos >= 100 (y < 500) reciban 5%, y menores a 100 reciban 0%.",
+              buggyCode:
+                "Algoritmo AuditoriaLogica\n    Definir consumo, descuento Como Real;\n    Escribir \"Ingrese consumo en soles:\";\n    Leer consumo;\n    // Código con defecto lógico en el orden de evaluación\n    Si consumo >= 100 Entonces\n        descuento <- consumo * 0.05;\n    Sino\n        Si consumo >= 500 Entonces\n            descuento <- consumo * 0.20;\n        Sino\n            descuento <- 0;\n        FinSi\n    FinSi\n    Escribir \"Descuento calculado: \", descuento;\nFinAlgoritmo",
+              deskCheck:
+                "Prueba de escritorio crítica: Evalúa con consumo = 600 (debe dar 120.0 -> 20%), consumo = 250 (debe dar 12.5 -> 5%) y consumo = 80 (debe dar 0). La condición más restrictiva (>= 500) debe ir primero.",
+              hint1:
+                "Todo número >= 500 también cumple >= 100. Si evalúas '>= 100' primero, el flujo entra inmediatamente a la rama del 5% y la condición '>= 500' en el 'Sino' se vuelve inalcanzable.",
+              hint2:
+                "Invierte la jerarquía evaluando de mayor a menor:\nSi consumo >= 500 Entonces\n    descuento <- consumo * 0.20;\nSino\n    Si consumo >= 100 Entonces\n        descuento <- consumo * 0.05;\n    Sino\n        descuento <- 0;\n    FinSi\nFinSi",
+              criteria: [
+                { id: "c5_order", text: "Evalúa primero consumo >= 500 (20%) antes que consumo >= 100 (5%)" },
+                { id: "c5_rates", text: "Asigna tasas exactas 0.20, 0.05 y 0 en las ramas correspondientes" },
+                { id: "c5_syntax", text: "Mantiene tipos Real y cierre equilibrado de Si ... FinSi" }
+              ],
+              validate: function (code, reasoning) {
+                const norm = normalizeCode(code);
+                const met = [];
+                const missing = [];
+                const errors = [];
+
+                const pos500 = norm.search(/>=\s*500/);
+                const pos100 = norm.search(/>=\s*100/);
+
+                if (pos500 !== -1 && pos100 !== -1 && pos500 < pos100) {
+                  met.push("c5_order");
+                } else if (pos100 !== -1 && pos500 !== -1 && pos100 < pos500) {
+                  errors.push("el defecto lógico persiste: 'consumo >= 100' sigue apareciendo antes que 'consumo >= 500', capturando valores como 600 en el 5%.");
+                } else {
+                  missing.push("incluye ambas condiciones 'consumo >= 500' y 'consumo >= 100' ordenadas de mayor a menor");
+                }
+
+                if (/0\.20|0\.2\b/.test(norm) && /0\.05/.test(norm) && /<-\s*0\b/.test(norm)) {
+                  met.push("c5_rates");
+                } else {
+                  missing.push("asigna 0.20 para >= 500, 0.05 para >= 100 y 0 en el Sino final");
+                }
+
+                const siCount = (norm.match(/\bsi\b/g) || []).length;
+                const finSiCount = (norm.match(/\bfinsi\b/g) || []).length;
+                if (/como\s+real\b/.test(norm) && siCount >= 2 && siCount === finSiCount && /\bfinalgoritmo\b/.test(norm)) {
+                  met.push("c5_syntax");
+                } else {
+                  missing.push("verifica 'Definir consumo, descuento Como Real' y el cierre de cada 'FinSi'");
+                }
+
+                return buildValidationResult(met, missing, errors, reasoning, [
+                  "Defecto de rango solapado corregido: las condiciones se evalúan de mayor a menor especificidad."
+                ]);
+              }
+            }
+          ]
+        }
+      ];
+
+      /* ========================================================================
+         ESTADO DE SESIÓN (SOLO EN MEMORIA DE SESIÓN, SIN CREDENCIALES)
+         ======================================================================== */
+      const state = {
+        studentName: "",
+        currentMomentIdx: 0,
+        variantIdxByMoment: [0, 0, 0, 0, 0],
+        completedMoments: [false, false, false, false, false],
+        hintsUsedByMoment: [
+          { h1: false, h2: false },
+          { h1: false, h2: false },
+          { h1: false, h2: false },
+          { h1: false, h2: false },
+          { h1: false, h2: false }
+        ],
+        attemptsByMoment: [[], [], [], [], []],
+        validSubmissions: ["", "", "", "", ""],
+        validReasonings: ["", "", "", "", ""],
+        chatByMoment: [[], [], [], [], []]
+      };
+
+      /* ========================================================================
+         UTILIDADES DE ANÁLISIS SINTÁCTICO Y LÓGICO (SIN SIMULAR IA EXTERNA)
+         ======================================================================== */
+      function normalizeCode(raw) {
+        return (raw || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/\/\/.*$/gm, "")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function isOffTopic(rawCode, rawReason) {
+        const combined = normalizeCode(rawCode + " " + rawReason);
+        if (!combined) return false;
+        const pseintKeywords = [
+          "algoritmo",
+          "definir",
+          "leer",
+          "escribir",
+          "si",
+          "entonces",
+          "sino",
+          "finsi",
+          "segun",
+          "hacer",
+          "mod",
+          "entero",
+          "real",
+          "caracter",
+          "logico",
+          "<-",
+          ">",
+          "<",
+          "="
+        ];
+        return !pseintKeywords.some((kw) => combined.includes(kw));
+      }
+
+      function buildValidationResult(met, missing, errors, reasoning, strengthsList) {
+        const hasReasoning = (reasoning || "").trim().length > 0;
+        const strengths = [];
+        if (met.length > 0) strengths.push(...strengthsList);
+        if (hasReasoning) strengths.push("Acompañaste tu propuesta con justificación lógica.");
+
+        if (errors.length === 0 && missing.length === 0) {
+          return {
+            status: "correct",
+            met,
+            strengths,
+            errors: [],
+            missing: []
+          };
+        }
+        if (met.length > 0 && errors.length === 0) {
+          return {
+            status: "incomplete",
+            met,
+            strengths,
+            errors: [],
+            missing
+          };
+        }
+        return {
+          status: "incorrect",
+          met,
+          strengths,
+          errors,
+          missing
+        };
+      }
+
+      /* ========================================================================
+         REFERENCIAS DOM
+         ======================================================================== */
+      const loginScreen = document.getElementById("login-screen");
+      const appShell = document.getElementById("app-shell");
+      const loginForm = document.getElementById("login-form");
+      const studentNameInput = document.getElementById("student-name-input");
+      const loginError = document.getElementById("login-error");
+
+      const headerStudentName = document.getElementById("header-student-name");
+      const greetingBanner = document.getElementById("greeting-banner");
+      const progressText = document.getElementById("progress-text");
+      const progressFill = document.getElementById("progress-fill");
+      const progressBar = document.getElementById("progress-bar");
+      const momentsStepper = document.getElementById("moments-stepper");
+
+      const momentHeadingText = document.getElementById("moment-heading-text");
+      const momentModuleTag = document.getElementById("moment-module-tag");
+      const challengeReference = document.getElementById("challenge-reference");
+      const challengeDescription = document.getElementById("challenge-description");
+      const buggyCodeContainer = document.getElementById("buggy-code-container");
+      const buggyCodeText = document.getElementById("buggy-code-text");
+
+      const chatFeed = document.getElementById("chat-feed");
+      const pseudocodeInput = document.getElementById("pseudocode-input");
+      const reasoningInput = document.getElementById("reasoning-input");
+      const hintDisplay = document.getElementById("hint-display");
+      const criteriaList = document.getElementById("criteria-list");
+      const deskCheckPanel = document.getElementById("desk-check-panel");
+      const historyCount = document.getElementById("history-count");
+
+      const btnNextMoment = document.getElementById("btn-next-moment");
+
+      /* ========================================================================
+         INICIO DE SESIÓN MINIMALISTA
+         ======================================================================== */
+      loginForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const name = studentNameInput.value.trim();
+        if (!name) {
+          loginError.textContent = "Por favor, ingresa tu nombre para comenzar.";
+          studentNameInput.focus();
+          return;
+        }
+        loginError.textContent = "";
+        state.studentName = name;
+        enterPractice();
+      });
+
+      function enterPractice() {
+        loginScreen.classList.add("hidden");
+        appShell.classList.remove("hidden");
+        headerStudentName.textContent = state.studentName;
+        greetingBanner.textContent = `Hola, ${state.studentName}. Analiza cada caso de PSeInt identificando tipos de datos, operadores y sintaxis condicional.`;
+        initChatIfEmpty(0);
+        renderAll();
+      }
+
+      function getCurrentVariant(idx) {
+        const m = MOMENTS[idx];
+        const vIdx = state.variantIdxByMoment[idx] % m.variants.length;
+        return m.variants[vIdx];
+      }
+
+      function initChatIfEmpty(idx) {
+        if (state.chatByMoment[idx].length === 0) {
+          const m = MOMENTS[idx];
+          const v = getCurrentVariant(idx);
+          state.chatByMoment[idx].push({
+            sender: "tutor",
+            tone: "neutral",
+            text: `Bienvenido al Momento ${m.id} (${m.shortTitle}), ${state.studentName}. Lee el reto de "${v.ref}", escribe tu pseudocódigo en PSeInt y explica brevemente qué operador elegiste. Revisaré tu lógica paso a paso sin darte la respuesta directa.`
+          });
+        }
+      }
+
+      /* ========================================================================
+         RENDERIZADO DE INTERFAZ Y PROGRESO
+         ======================================================================== */
+      function renderAll() {
+        renderProgress();
+        renderStepper();
+        renderCurrentMoment();
+        updateHistoryCounter();
+      }
+
+      function renderProgress() {
+        const done = state.completedMoments.filter(Boolean).length;
+        const pct = Math.round((done / MOMENTS.length) * 100);
+        progressText.textContent = `${done}/${MOMENTS.length} momentos`;
+        progressFill.style.width = `${pct}%`;
+        progressBar.setAttribute("aria-valuenow", String(pct));
+      }
+
+      function renderStepper() {
+        momentsStepper.innerHTML = "";
+        MOMENTS.forEach((m, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "moment-step";
+          if (idx === state.currentMomentIdx) btn.classList.add("active");
+          if (state.completedMoments[idx]) btn.classList.add("completed");
+
+          const statusTxt = state.completedMoments[idx]
+            ? "Completado ✓"
+            : idx === state.currentMomentIdx
+            ? "En curso"
+            : "Pendiente";
+
+          btn.innerHTML = `
+            <span class="moment-step-num">Momento ${m.id} · ${statusTxt}</span>
+            <span class="moment-step-title">${escapeHtml(m.shortTitle)}</span>
+          `;
+          btn.addEventListener("click", () => {
+            saveDraftBeforeSwitch();
+            state.currentMomentIdx = idx;
+            initChatIfEmpty(idx);
+            hintDisplay.classList.add("hidden");
+            deskCheckPanel.classList.add("hidden");
+            renderAll();
+          });
+          momentsStepper.appendChild(btn);
+        });
+      }
+
+      function saveDraftBeforeSwitch() {
+        const idx = state.currentMomentIdx;
+        if (!state.completedMoments[idx]) {
+          state.validSubmissions[idx] = pseudocodeInput.value;
+          state.validReasonings[idx] = reasoningInput.value;
+        }
+      }
+
+      function renderCurrentMoment() {
+        const idx = state.currentMomentIdx;
+        const m = MOMENTS[idx];
+        const v = getCurrentVariant(idx);
+
+        momentHeadingText.textContent = `Momento ${m.id}: ${m.shortTitle}`;
+        momentModuleTag.textContent = m.moduleTag;
+        challengeReference.textContent = v.ref;
+        challengeDescription.textContent = v.prompt;
+
+        if (v.buggyCode) {
+          buggyCodeContainer.classList.remove("hidden");
+          buggyCodeText.textContent = v.buggyCode;
+        } else {
+          buggyCodeContainer.classList.add("hidden");
+          buggyCodeText.textContent = "";
+        }
+
+        pseudocodeInput.value = state.validSubmissions[idx] || "";
+        reasoningInput.value = state.validReasonings[idx] || "";
+
+        if (state.completedMoments[idx] && idx < MOMENTS.length - 1) {
+          btnNextMoment.classList.remove("hidden");
+        } else {
+          btnNextMoment.classList.add("hidden");
+        }
+
+        renderChat(idx);
+        renderCriteria(idx, v);
+      }
+
+      function renderChat(idx) {
+        chatFeed.innerHTML = "";
+        state.chatByMoment[idx].forEach((entry) => {
+          const div = document.createElement("div");
+          if (entry.sender === "student") {
+            div.className = "msg msg-student";
+            div.innerHTML = `
+              <div class="msg-student-header">${escapeHtml(state.studentName)}</div>
+              <div>${escapeHtml(entry.text).replace(/\n/g, "<br>")}</div>
+            `;
+          } else {
+            let toneClass = "";
+            if (entry.tone === "correct") toneClass = "msg-status-ok";
+            if (entry.tone === "incomplete") toneClass = "msg-status-warn";
+            if (entry.tone === "incorrect") toneClass = "msg-status-err";
+
+            div.className = `msg msg-tutor ${toneClass}`;
+            div.innerHTML = `
+              <div class="msg-tutor-header">${TUTOR_NAME}</div>
+              <div>${escapeHtml(entry.text).replace(/\n/g, "<br>")}</div>
+            `;
+          }
+          chatFeed.appendChild(div);
+        });
+        chatFeed.scrollTop = chatFeed.scrollHeight;
+      }
+
+      function renderCriteria(idx, variant) {
+        const lastAttempt = state.attemptsByMoment[idx][state.attemptsByMoment[idx].length - 1];
+        const metIds = lastAttempt ? lastAttempt.met : [];
+        criteriaList.innerHTML = "";
+
+        variant.criteria.forEach((c) => {
+          const isMet = state.completedMoments[idx] || metIds.includes(c.id);
+          const li = document.createElement("li");
+          li.className = "criteria-item" + (isMet ? " met" : "");
+          li.innerHTML = `
+            <span>${isMet ? "☑" : "☐"}</span>
+            <span>${escapeHtml(c.text)}</span>
+          `;
+          criteriaList.appendChild(li);
+        });
+      }
+
+      /* ========================================================================
+         EVALUACIÓN PEDAGÓGICA SEGÚN GUÍA DE COMPORTAMIENTO (SECCIÓN C)
+         ======================================================================== */
+      document.getElementById("btn-submit-attempt").addEventListener("click", function () {
+        const idx = state.currentMomentIdx;
+        const v = getCurrentVariant(idx);
+        const code = pseudocodeInput.value.trim();
+        const reasoning = reasoningInput.value.trim();
+
+        if (!code && !reasoning) {
+          state.chatByMoment[idx].push({
+            sender: "tutor",
+            tone: "incomplete",
+            text: `${state.studentName}, aún no has escrito tu propuesta en pseudocódigo. Redacta tu estructura en PSeInt en el editor inferior y presiona "Validar intento".`
+          });
+          renderChat(idx);
+          pseudocodeInput.focus();
+          return;
+        }
+
+        const studentDisplay = code
+          ? `${code}${reasoning ? "\n\nJustificación: " + reasoning : ""}`
+          : reasoning;
+
+        state.chatByMoment[idx].push({
+          sender: "student",
+          text: studentDisplay
+        });
+
+        // Caso: Fuera de contexto (Guía de Comportamiento C)
+        if (isOffTopic(code, reasoning)) {
+          const lastProgress = state.validSubmissions[idx]
+            ? "Conservamos tu último borrador válido en el editor."
+            : "Aún estás iniciando el planteamiento de este momento.";
+          state.chatByMoment[idx].push({
+            sender: "tutor",
+            tone: "incorrect",
+            text: `Redirijamos nuestra atención al ejercicio activo de estructuras condicionales en PSeInt (${v.ref}). El objetivo es tomar decisiones simples, dobles o múltiples usando tipos de datos y operadores válidos. ${lastProgress} Retoma desde tu expresión condicional.`
+          });
+          renderChat(idx);
+          return;
+        }
+
+        const evalRes = v.validate(code, reasoning);
+        const attemptNumber = state.attemptsByMoment[idx].length + 1;
+
+        state.attemptsByMoment[idx].push({
+          number: attemptNumber,
+          code,
+          reasoning,
+          status: evalRes.status,
+          met: evalRes.met,
+          errors: evalRes.errors,
+          missing: evalRes.missing
+        });
+        updateHistoryCounter();
+
+        // Conservar avance válido
+        if (evalRes.met.length > 0 || evalRes.status === "correct") {
+          state.validSubmissions[idx] = code;
+          state.validReasonings[idx] = reasoning;
+        }
+
+        let feedbackMsg = "";
+
+        if (evalRes.status === "correct") {
+          state.completedMoments[idx] = true;
+          feedbackMsg =
+            `¡Excelente trabajo, ${state.studentName}! Tu solución cumple todos los criterios de este momento.\n` +
+            `• Fortalezas observadas: ${evalRes.strengths.join(" ")}\n` +
+            `• Nota de verificación: Recuerda ejecutar este pseudocódigo en PSeInt (F9) con valores límite para confirmar su corrida real en laboratorio.`;
+        } else if (evalRes.status === "incomplete") {
+          feedbackMsg =
+            `Vas por buen camino, ${state.studentName}. Tu avance es incompleto pero bien estructurado:\n` +
+            `• Lo que ya lograste: ${evalRes.strengths.join(" ")}\n` +
+            `• Qué falta completar en tu flujo: ${evalRes.missing.join("; ")}.\n` +
+            `Ajusta ese componente y vuelve a intentarlo.`;
+        } else {
+          // Incorrecto o error persistente
+          const detailParts = [];
+          if (evalRes.strengths.length > 0) {
+            detailParts.push(`• Elementos válidos reconocidos: ${evalRes.strengths.join(" ")}`);
+          }
+          if (evalRes.errors.length > 0) {
+            detailParts.push(`• Falla lógica o de sintaxis detectada: ${evalRes.errors.join(" ")}`);
+          }
+          if (evalRes.missing.length > 0) {
+            detailParts.push(`• Aspectos por revisar: ${evalRes.missing.join("; ")}.`);
+          }
+
+          feedbackMsg =
+            `Revisemos juntos tu intento #${attemptNumber}, ${state.studentName}, sin darte aún la solución:\n` +
+            detailParts.join("\n");
+
+          // Si persiste el error tras 2 o más intentos o tras haber usado las 2 pistas -> Andamiaje adicional
+          const hintsUsed = state.hintsUsedByMoment[idx];
+          if (attemptNumber >= 3 || (hintsUsed.h1 && hintsUsed.h2)) {
+            feedbackMsg +=
+              `\n\n[Andamiaje adicional por error persistente]\n` +
+              `Descompongamos el problema en lenguaje natural antes del código:\n` +
+              `1) ¿Qué dato exacto ingresa por teclado y de qué tipo es (Entero, Real o Caracter)?\n` +
+              `2) ¿Qué pregunta booleana exacta debe evaluarse primero?\n` +
+              `3) ${v.deskCheck}`;
+          } else {
+            feedbackMsg += `\n\nPuedes solicitar la Pista 1 (conceptual/lógica) o la Pista 2 (estructura análoga en PSeInt) y volver a intentarlo.`;
+          }
+        }
+
+        state.chatByMoment[idx].push({
+          sender: "tutor",
+          tone: evalRes.status,
+          text: feedbackMsg
+        });
+
+        renderAll();
+      });
+
+      /* ========================================================================
+         PISTAS PROGRESIVAS, APOYOS Y NAVEGACIÓN
+         ======================================================================== */
+      document.getElementById("btn-hint-1").addEventListener("click", function () {
+        const idx = state.currentMomentIdx;
+        const v = getCurrentVariant(idx);
+        state.hintsUsedByMoment[idx].h1 = true;
+        hintDisplay.classList.remove("hidden");
+        hintDisplay.innerHTML = `<strong>Pista 1 (Conceptual / Lógica):</strong> ${escapeHtml(v.hint1)}`;
+      });
+
+      document.getElementById("btn-hint-2").addEventListener("click", function () {
+        const idx = state.currentMomentIdx;
+        const v = getCurrentVariant(idx);
+        state.hintsUsedByMoment[idx].h2 = true;
+        hintDisplay.classList.remove("hidden");
+        hintDisplay.innerHTML = `<strong>Pista 2 (Estructura análoga en PSeInt):</strong><pre class="saved-attempt">${escapeHtml(v.hint2)}</pre>`;
+      });
+
+      document.getElementById("btn-desk-check").addEventListener("click", function () {
+        const v = getCurrentVariant(state.currentMomentIdx);
+        deskCheckPanel.classList.toggle("hidden");
+        deskCheckPanel.textContent = v.deskCheck;
+      });
+
+      document.getElementById("btn-reformulate").addEventListener("click", function () {
+        pseudocodeInput.value = "";
+        reasoningInput.value = "";
+        pseudocodeInput.focus();
+      });
+
+      btnNextMoment.addEventListener("click", function () {
+        if (state.currentMomentIdx < MOMENTS.length - 1) {
+          state.currentMomentIdx += 1;
+          initChatIfEmpty(state.currentMomentIdx);
+          hintDisplay.classList.add("hidden");
+          deskCheckPanel.classList.add("hidden");
+          renderAll();
+        }
+      });
+
+      document.getElementById("btn-home").addEventListener("click", function () {
+        saveDraftBeforeSwitch();
+        state.currentMomentIdx = 0;
+        initChatIfEmpty(0);
+        hintDisplay.classList.add("hidden");
+        renderAll();
+      });
+
+      document.getElementById("btn-new-practice").addEventListener("click", function () {
+        const idx = state.currentMomentIdx;
+        const m = MOMENTS[idx];
+        if (m.variants.length > 1) {
+          state.variantIdxByMoment[idx] = (state.variantIdxByMoment[idx] + 1) % m.variants.length;
+          state.completedMoments[idx] = false;
+          state.validSubmissions[idx] = "";
+          state.validReasonings[idx] = "";
+          state.hintsUsedByMoment[idx] = { h1: false, h2: false };
+          state.chatByMoment[idx] = [];
+          initChatIfEmpty(idx);
+          hintDisplay.classList.add("hidden");
+          renderAll();
+        } else {
+          state.chatByMoment[idx].push({
+            sender: "tutor",
+            tone: "neutral",
+            text: `Este momento cuenta con un único caso oficial en la guía (${m.variants[0].ref}). Puedes reformular tu solución o explorar otro momento en la barra superior.`
+          });
+          renderChat(idx);
+        }
+      });
+
+      /* ========================================================================
+         HISTORIAL DE SESIÓN
+         ======================================================================== */
+      function updateHistoryCounter() {
+        const total = state.attemptsByMoment.reduce((acc, arr) => acc + arr.length, 0);
+        historyCount.textContent = String(total);
+      }
+
+      const historyModal = document.getElementById("history-modal");
+      const historyModalBody = document.getElementById("history-modal-body");
+
+      document.getElementById("btn-history").addEventListener("click", function () {
+        let html = "";
+        MOMENTS.forEach((m, idx) => {
+          const attempts = state.attemptsByMoment[idx];
+          html += `<div class="report-section">
+            <h3>Momento ${m.id}: ${escapeHtml(m.shortTitle)} (${attempts.length} intento(s))</h3>`;
+          if (attempts.length === 0) {
+            html += `<p style="color:var(--sise-muted);">Sin intentos registrados en este momento.</p>`;
+          } else {
+            attempts.forEach((a) => {
+              const label =
+                a.status === "correct"
+                  ? "Correcto"
+                  : a.status === "incomplete"
+                  ? "Incompleto"
+                  : "Incorrecto";
+              html += `<div style="margin-bottom:8px;">
+                <strong>Intento #${a.number} — Estado: ${label}</strong>
+                <pre class="saved-attempt">${escapeHtml(a.code || "(Solo justificación textual)")}</pre>
+              </div>`;
+            });
+          }
+          html += `</div>`;
+        });
+        historyModalBody.innerHTML = html;
+        historyModal.classList.remove("hidden");
+      });
+
+      document.getElementById("close-history-modal").addEventListener("click", function () {
+        historyModal.classList.add("hidden");
+      });
+
+      /* ========================================================================
+         CIERRE, FEEDBACK FINAL Y DESCARGA SIN AUTOCOMPLETAR PENDIENTES
+         ======================================================================== */
+      const reportModal = document.getElementById("report-modal");
+      const reportModalBody = document.getElementById("report-modal-body");
+
+      function generateReportData() {
+        const completedCount = state.completedMoments.filter(Boolean).length;
+        const totalAttempts = state.attemptsByMoment.reduce((acc, a) => acc + a.length, 0);
+        const totalHints = state.hintsUsedByMoment.reduce(
+          (acc, h) => acc + (h.h1 ? 1 : 0) + (h.h2 ? 1 : 0),
+          0
+        );
+
+        const strengths = [];
+        const improvements = [];
+        const momentDetails = MOMENTS.map((m, idx) => {
+          const v = getCurrentVariant(idx);
+          const attempts = state.attemptsByMoment[idx];
+          const hints = state.hintsUsedByMoment[idx];
+          const done = state.completedMoments[idx];
+          const realWork = state.validSubmissions[idx].trim();
+
+          if (done) {
+            strengths.push(`Momento ${m.id} (${m.shortTitle}): criterios cumplidos.`);
+          } else if (attempts.length > 0) {
+            const last = attempts[attempts.length - 1];
+            const pendingIssues = [...last.errors, ...last.missing];
+            improvements.push(
+              `Momento ${m.id} (${m.shortTitle}): ${pendingIssues.join("; ") || "completar validación final"}.`
+            );
+          } else {
+            improvements.push(`Momento ${m.id} (${m.shortTitle}): pendiente de desarrollo por el estudiante.`);
+          }
+
+          return {
+            id: m.id,
+            title: m.shortTitle,
+            ref: v.ref,
+            completed: done,
+            attemptsCount: attempts.length,
+            hintsUsed: [hints.h1 ? "Pista 1" : null, hints.h2 ? "Pista 2" : null].filter(Boolean),
+            realWork: realWork || "[PENDIENTE — No completado por el estudiante]",
+            realReasoning: state.validReasonings[idx].trim() || "[Sin justificación registrada]"
+          };
+        });
+
+        const recommendation =
+          completedCount === MOMENTS.length
+            ? "Has completado todos los momentos guiados. Ejecuta cada archivo .psc en PSeInt (F9) probando valores límite para verificar la ejecución real en laboratorio."
+            : "Completa los momentos pendientes priorizando la correspondencia entre tipo de dato (Entero, Real, Caracter), operador relacional/lógico y el cierre de cada bloque Si / Segun antes de ejecutar en PSeInt.";
+
+        return {
+          completedCount,
+          totalAttempts,
+          totalHints,
+          strengths,
+          improvements,
+          momentDetails,
+          recommendation
+        };
+      }
+
+      document.getElementById("btn-report").addEventListener("click", function () {
+        saveDraftBeforeSwitch();
+        const r = generateReportData();
+
+        let html = `
+          <div class="report-section">
+            <h3>Identificación de la Práctica</h3>
+            <p><strong>Tutor:</strong> ${TUTOR_NAME}</p>
+            <p><strong>Estudiante:</strong> ${escapeHtml(state.studentName)}</p>
+            <p><strong>Desafío:</strong> Analizar y resolver errores de operadores de comparación, conectores lógicos y sintaxis de estructuras condicionales en PSeInt (Semana 3 · Unidad 1).</p>
+            <p><strong>Resumen numérico:</strong> ${r.completedCount}/${MOMENTS.length} momentos completados · ${r.totalAttempts} intento(s) · ${r.totalHints} pista(s) consultada(s).</p>
+          </div>
+          <div class="report-section">
+            <h3>Fortalezas y Aspectos por Mejorar</h3>
+            <p><strong>Fortalezas:</strong> ${r.strengths.length ? escapeHtml(r.strengths.join(" | ")) : "Aún no se han completado momentos verificados."}</p>
+            <p style="margin-top:6px;"><strong>Mejoras pendientes:</strong> ${r.improvements.length ? escapeHtml(r.improvements.join(" | ")) : "Ninguna mejora pendiente."}</p>
+            <p style="margin-top:6px;"><strong>Recomendación:</strong> ${escapeHtml(r.recommendation)}</p>
+          </div>
+          <div class="report-section" style="border-bottom:none;">
+            <h3>Avances Reales por Momento (Sin autocompletar pendientes)</h3>
+        `;
+
+        r.momentDetails.forEach((md) => {
+          html += `
+            <div style="margin-bottom:12px;">
+              <strong>Momento ${md.id}: ${escapeHtml(md.title)}</strong> —
+              Estado: <strong>${md.completed ? "Completado" : "Pendiente"}</strong> |
+              Intentos: ${md.attemptsCount} |
+              Pistas: ${md.hintsUsed.length ? md.hintsUsed.join(", ") : "Ninguna"}
+              <pre class="saved-attempt">${escapeHtml(md.realWork)}</pre>
+            </div>
+          `;
+        });
+
+        html += `</div>`;
+        reportModalBody.innerHTML = html;
+        reportModal.classList.remove("hidden");
+      });
+
+      document.getElementById("close-report-modal").addEventListener("click", function () {
+        reportModal.classList.add("hidden");
+      });
+
+      document.getElementById("btn-download-report").addEventListener("click", function () {
+        const r = generateReportData();
+        const lines = [
+          "====================================================================",
+          `REPORTE DE PRÁCTICA GUIADA - ${TUTOR_NAME}`,
+          "Instituto SISE – Grupo EducaD",
+          "====================================================================",
+          `Estudiante: ${state.studentName}`,
+          "Docente responsable: José Huangal Castillo",
+          "Ubicación silábica: Semana 3 / Unidad 1 / Estructuras Condicionales en PSeInt",
+          `Momentos completados: ${r.completedCount} de ${MOMENTS.length}`,
+          `Intentos realizados: ${r.totalAttempts}`,
+          `Pistas utilizadas: ${r.totalHints}`,
+          "",
+          "1. DESAFÍO DE PRÁCTICA",
+          "Analizar y resolver errores de operadores de comparación y sintaxis de estructuras condicionales en PSeInt.",
+          "",
+          "2. FORTALEZAS IDENTIFICADAS",
+          ...(r.strengths.length ? r.strengths.map((s) => `- ${s}`) : ["- Ningún momento completado aún."]),
+          "",
+          "3. ASPECTOS POR MEJORAR / CRITERIOS PENDIENTES",
+          ...(r.improvements.length ? r.improvements.map((i) => `- ${i}`) : ["- Todos los criterios cubiertos."]),
+          "",
+          "4. RECOMENDACIÓN DE CIERRE",
+          r.recommendation,
+          "Nota: Este entorno valida estructura lógica y sintáctica en pseudocódigo; no ejecuta código en PSeInt.",
+          "",
+          "5. AVANCES REALES DEL ESTUDIANTE (SIN AUTOCOMPLETAR PENDIENTES)",
+          "--------------------------------------------------------------------"
+        ];
+
+        r.momentDetails.forEach((md) => {
+          lines.push(`\n[Momento ${md.id}: ${md.title}] (${md.ref})`);
+          lines.push(`Estado: ${md.completed ? "COMPLETADO" : "PENDIENTE"} | Intentos: ${md.attemptsCount} | Pistas: ${md.hintsUsed.join(", ") || "Ninguna"}`);
+          lines.push("Pseudocódigo registrado por el estudiante:");
+          lines.push(md.realWork);
+          lines.push(`Justificación: ${md.realReasoning}`);
+        });
+
+        triggerDownload(
+          `Reporte_${TUTOR_NAME}_${state.studentName.replace(/\s+/g, "_")}.txt`,
+          lines.join("\n"),
+          "text/plain;charset=utf-8"
+        );
+      });
+
+      document.getElementById("btn-download-psc").addEventListener("click", function () {
+        const r = generateReportData();
+        const lines = [
+          `// Avances reales en PSeInt - Estudiante: ${state.studentName}`,
+          `// Tutor: ${TUTOR_NAME} - Instituto SISE`,
+          `// Nota: Los ejercicios no resueltos permanecen vacíos para trabajo autónomo del estudiante.\n`
+        ];
+
+        r.momentDetails.forEach((md) => {
+          lines.push(`// --- Momento ${md.id}: ${md.title} (${md.completed ? "Completado" : "Pendiente"}) ---`);
+          if (md.realWork.startsWith("[PENDIENTE")) {
+            lines.push("// [PENDIENTE DE RESOLUCIÓN POR EL ESTUDIANTE]\n");
+          } else {
+            lines.push(md.realWork + "\n");
+          }
+        });
+
+        triggerDownload(
+          `Practicas_Condicionales_${state.studentName.replace(/\s+/g, "_")}.psc`,
+          lines.join("\n"),
+          "text/plain;charset=utf-8"
+        );
+      });
+
+      function triggerDownload(filename, content, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      /* ========================================================================
+         REINICIO COMPLETO DE SESIÓN
+         ======================================================================== */
+      document.getElementById("btn-reset-all").addEventListener("click", function () {
+        state.studentName = "";
+        state.currentMomentIdx = 0;
+        state.variantIdxByMoment = [0, 0, 0, 0, 0];
+        state.completedMoments = [false, false, false, false, false];
+        state.hintsUsedByMoment = [
+          { h1: false, h2: false },
+          { h1: false, h2: false },
+          { h1: false, h2: false },
+          { h1: false, h2: false },
+          { h1: false, h2: false }
+        ];
+        state.attemptsByMoment = [[], [], [], [], []];
+        state.validSubmissions = ["", "", "", "", ""];
+        state.validReasonings = ["", "", "", "", ""];
+        state.chatByMoment = [[], [], [], [], []];
+
+        studentNameInput.value = "";
+        loginError.textContent = "";
+        hintDisplay.classList.add("hidden");
+        deskCheckPanel.classList.add("hidden");
+        appShell.classList.add("hidden");
+        loginScreen.classList.remove("hidden");
+        studentNameInput.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
